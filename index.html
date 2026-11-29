@@ -32,6 +32,7 @@
     <a href="#process">Как проходит</a>
     <a href="#formats">Форматы</a>
     <a href="#showcase">Инструменты</a>
+    <a href="#articles">Статьи</a>
     <a href="#history">Кто мы</a>
     <a href="#faq">Вопросы</a>
   </nav>
@@ -363,6 +364,40 @@
     <p class="showcase__all"><a class="btn btn--quiet" href="tools.html">Все инструменты и примеры</a></p>
   </section>
 
+  <!-- Статьи: короткий блок о трёх инструментах. Все статьи живут на articles/index.html -->
+  <section class="library" id="articles" aria-labelledby="articles-title" data-fog="0.6">
+    <div class="split head">
+      <h2 id="articles-title" class="h2">Чтобы разобраться глубже</h2>
+      <div>
+        <p class="lead">Статьи о каждом инструменте и о том, на чём стоит метод. Написаны для собственника, генерального директора и управленческой команды.</p>
+        <p class="past__more"><a class="btn btn--quiet" href="articles/index.html">Все статьи</a></p>
+      </div>
+    </div>
+    <ol class="reads" role="list">
+      <li>
+        <a class="read" href="articles/avatar.html">
+          <span class="read__num">01</span><span class="read__title">Аватар компании</span>
+          <span class="read__dek">Модель, в которой производство, финансы, продажи и люди видны вместе. Из каких слоёв она состоит и как находит одно ограничение, которое держит всю систему.</span>
+          <span class="read__meta">8 минут</span>
+        </a>
+      </li>
+      <li>
+        <a class="read" href="articles/plasma.html">
+          <span class="read__num">02</span><span class="read__title">Plasma: экран состояния компании</span>
+          <span class="read__dek">Откуда экран берёт данные, что означают метрики вокруг сферы и её цвет, и что делать, когда показатель изменился.</span>
+          <span class="read__meta">11 минут</span>
+        </a>
+      </li>
+      <li>
+        <a class="read" href="articles/instruction.html">
+          <span class="read__num">03</span><span class="read__title">Управленческая инструкция</span>
+          <span class="read__dek">Документ о том, как человек встроится в компанию: что он несёт, что проверить в первые 60 дней и что делать, если прогноз не сбылся.</span>
+          <span class="read__meta">11 минут</span>
+        </a>
+      </li>
+    </ol>
+  </section>
+
   <!-- История: короткий блок. Полная хроника живёт на history.html -->
   <section class="past" id="history" aria-labelledby="past-title" data-fog="0.5">
     <div class="split head">
@@ -455,12 +490,14 @@
         </fieldset>
         <div class="form__row">
           <label for="f-message">Что происходит в компании <span class="form__opt">(по желанию)</span></label>
-          <textarea id="f-message" name="message" rows="4"></textarea>
+          <textarea id="f-message" name="message" rows="4" aria-describedby="f-message-hint"></textarea>
+          <p class="form__hint" id="f-message-hint">Не указывайте имена сотрудников и сведения, которые составляют коммерческую тайну: подробности обсудим на встрече.</p>
         </div>
         <div class="form__row form__consent">
-          <label><input type="checkbox" name="consent" required aria-describedby="f-consent-err"> <span>Даю согласие на обработку персональных данных в соответствии с <a class="link" href="policy.html">политикой конфиденциальности</a></span></label>
+          <label><input type="checkbox" name="consent" required aria-describedby="f-consent-err"> <span>Даю <a class="link" href="consent.html">согласие на обработку персональных данных</a></span></label>
           <p class="form__err" id="f-consent-err" hidden></p>
         </div>
+        <p class="form__note">Как мы храним и защищаем данные, описано в <a class="link" href="policy.html">политике обработки персональных данных</a>.</p>
         <button class="btn form__submit" type="submit">Отправить запрос</button>
         <p class="form__status" role="status" aria-live="polite"></p>
       </form>
@@ -473,11 +510,17 @@
   <p class="footer__mark" aria-hidden="true">HTDC</p>
   <nav class="footer__nav" aria-label="Страницы сайта">
     <a class="link" href="tools.html">Инструменты и примеры</a>
+    <a class="link" href="articles/index.html">Статьи</a>
     <a class="link" href="history.html">История подхода</a>
-    <a class="link" href="policy.html">Политика конфиденциальности</a>
+  </nav>
+  <nav class="footer__legal" aria-label="Правовая информация">
+    <a class="link" href="terms.html">Пользовательское соглашение</a>
+    <a class="link" href="policy.html">Политика обработки персональных данных</a>
+    <a class="link" href="consent.html">Согласие на обработку персональных данных</a>
   </nav>
   <div class="footer__row">
     <p>Human Technology &amp; Development Center. Организационная диагностика.</p>
+    <p>Владелец сайта: <span class="draft">наименование, ИНН, ОГРН</span></p>
     <p><a class="link" href="mailto:hello@htdc.example"><span class="draft">hello@htdc.example</span></a></p>
     <p>© 2026</p>
   </div>

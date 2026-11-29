@@ -21,7 +21,7 @@
   <canvas class="sphere"></canvas>
 </div>
 
-<!-- На внутренних страницах шапка ведёт к разделам главной и на соседнюю страницу -->
+<!-- На внутренних страницах шапка ведёт к разделам главной и на соседние страницы -->
 <header class="nav" data-nav>
   <a class="nav__mark" href="index.html" aria-label="HTDC, на главную">HTDC</a>
   <nav class="nav__links" id="nav-links" aria-label="Разделы сайта">
@@ -30,6 +30,7 @@
     <a href="index.html#process">Как проходит</a>
     <a href="index.html#formats">Форматы</a>
     <a href="tools.html" aria-current="page">Инструменты</a>
+    <a href="articles/index.html">Статьи</a>
     <a href="history.html">Кто мы</a>
     <a href="index.html#faq">Вопросы</a>
   </nav>
@@ -59,6 +60,7 @@
             <div><dt>Для кого</dt><dd>HR, прямой руководитель, собственник</dd></div>
             <div><dt>Основа</dt><dd>Короткий опрос сотрудника, от 5 до 20 минут</dd></div>
           </dl>
+          <p class="exhibit__more"><a class="link" href="articles/instruction.html">Статья: как устроена инструкция</a></p>
         </div>
       </div>
       <ul class="sheets" role="list">
@@ -97,6 +99,7 @@
           <div><dt>Для кого</dt><dd>Собственник и команда руководителей</dd></div>
           <div><dt>Когда нужен</dt><dd>Когда цифры в отчётах есть, а почему они такие, непонятно</dd></div>
         </dl>
+        <p class="exhibit__more"><a class="link" href="articles/plasma.html">Статья: как устроен экран Plasma</a></p>
       </div>
       <a class="sheet sheet--wide" href="example.html?doc=plasma">
         <span class="sheet__frame"><img src="showcase/previews/plasma.webp" width="1123" height="794" alt="" loading="lazy" decoding="async"></span>
@@ -118,6 +121,7 @@
           <div><dt>Для кого</dt><dd>Собственник и директора направлений</dd></div>
           <div><dt>Когда нужен</dt><dd>Когда исправление в одном отделе ломает что-то в соседнем</dd></div>
         </dl>
+        <p class="exhibit__more"><a class="link" href="articles/avatar.html">Статья: из чего состоит аватар</a></p>
       </div>
     </article>
   </section>
@@ -129,7 +133,7 @@
         <p class="lead">Расскажите, что происходит в компании. На первой встрече разберём, с чего начать: с диагностики, инструкции или экрана.</p>
         <div class="closing__actions">
           <a class="btn" href="index.html#contact">Обсудить вашу ситуацию</a>
-          <a class="link" href="history.html">Как появились эти инструменты</a>
+          <a class="link" href="articles/index.html">Статьи об инструментах и методе</a>
         </div>
       </div>
       <div class="closing__orb" data-anchor="beacon" aria-hidden="true"></div>
@@ -142,11 +146,17 @@
   <p class="footer__mark" aria-hidden="true">HTDC</p>
   <nav class="footer__nav" aria-label="Страницы сайта">
     <a class="link" href="index.html">Главная</a>
+    <a class="link" href="articles/index.html">Статьи</a>
     <a class="link" href="history.html">История подхода</a>
-    <a class="link" href="policy.html">Политика конфиденциальности</a>
+  </nav>
+  <nav class="footer__legal" aria-label="Правовая информация">
+    <a class="link" href="terms.html">Пользовательское соглашение</a>
+    <a class="link" href="policy.html">Политика обработки персональных данных</a>
+    <a class="link" href="consent.html">Согласие на обработку персональных данных</a>
   </nav>
   <div class="footer__row">
     <p>Human Technology &amp; Development Center. Организационная диагностика.</p>
+    <p>Владелец сайта: <span class="draft">наименование, ИНН, ОГРН</span></p>
     <p><a class="link" href="mailto:hello@htdc.example"><span class="draft">hello@htdc.example</span></a></p>
     <p>© 2026</p>
   </div>
