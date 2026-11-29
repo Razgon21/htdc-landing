@@ -400,6 +400,7 @@ const FORM_ENDPOINT = null;
     lens:    { turb: 1.0,  glass: 1.0,  glow: 1.15, pulse: 0.3, focus: 1,    spin: 0.17, boil: 0.4,  flow: 0.9, swirl: 1.1,  sway: 0,    pull: 0 },      // «что смотрим»: стекло, слои видны
     sheet:   { turb: 0.5,  glass: 0.25, glow: 0.9,  pulse: 0.3, focus: 1,    spin: 0.1,  boil: 0.1,  flow: 1.0, swirl: 0.35, sway: 0,    pull: 0 },      // перед листом: ровнеет и растёт
     beacon:  { turb: 0.8,  glass: 0.55, glow: 0.8,  pulse: 1.0, focus: 1,    spin: 0.26, boil: 0.3,  flow: 1.1, swirl: 0.7,  sway: 0,    pull: 0 },      // у формы: небольшая, дышит
+    halo:    { turb: 0.6,  glass: 0.1,  glow: 0.6,  pulse: 0.15, focus: 0.14, spin: 0.05, boil: 0.12, flow: 0.6, swirl: 0.3,  sway: 0,    pull: 0 },      // фон шапки длинных страниц: крупная, размытая, стоит на месте
   };
   const look = { ...KINDS[slides.length && motion ? "unknown" : "haze"] };
   const introKind = { ...KINDS.unknown };
@@ -497,6 +498,7 @@ const FORM_ENDPOINT = null;
       // Без движения сфера просто стоит в слоте, ближайшем к середине экрана
       else e = r.bottom > -r.h && r.top < vh + r.h ? 1 - away / (vh * 40) : 0;
       if (el === forced && e > 0.3) e = 1.001;           // строка под курсором зовёт сферу к себе
+      if (el.hasAttribute("data-pin")) e = 1;            // закреплённый слот: сфера стоит в нём и уезжает вместе с ним
       if (e > 0 && (!best || e > best.e)) best = { key: "a" + i, el, kind: KINDS[el.dataset.anchor] ?? KINDS.pearl, cx: r.cx, cy: r.cy, d: r.d, e: Math.min(e, 1) };
     }
     return best && best.e > 0 ? best : null;
@@ -965,7 +967,7 @@ const FORM_ENDPOINT = null;
     // Группа: дети поднимаются по очереди
     $$(".head, .checks, .guide, .lens__grid, .steps, .process__terms, .case, .formats__grid, .past__axis, " +
       ".exhibit__text, .exhibit__copy, .faq__aside, .faq__list, .contact__intro, .form, .page-head__text, .closing__text, " +
-      ".doc-head__text, .doc-head__side, .reads"
+      ".doc-head__main, .reads"
     ).forEach((el) => { el.setAttribute("data-reveal", ""); stagger(el); io.observe(el); });
     // Одиночный заголовок
     $$(".lens__title, .formats > .h2, .showcase__all")

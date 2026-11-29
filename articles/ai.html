@@ -41,23 +41,23 @@
 
 <main id="main">
 
-  <section class="split doc-head" data-fog="0.8">
-    <div class="doc-head__text">
+  <!-- Сфера на длинных страницах: крупный размытый свет за шапкой. data-pin держит её здесь,
+       она уезжает вместе с шапкой и не идёт за текстом -->
+  <section class="doc-head" data-fog="0.8">
+    <div class="doc-head__halo" data-anchor="halo" data-pin aria-hidden="true"></div>
+    <div class="doc-head__main">
       <p class="crumb"><a class="link" href="index.html">Все статьи</a></p>
       <p class="doc-head__kicker">О методе · 5 из 7</p>
       <h1 class="doc-head__title" id="doc-title">ИИ в V7: как глубокая методология становится простым инструментом</h1>
-    </div>
-    <div class="doc-head__side">
-      <div class="doc-head__orb" data-anchor="pearl" aria-hidden="true"></div>
-      <p class="lead">Статья для собственника, генерального директора и управленческой команды.</p>
-      <dl class="facts facts--row doc-head__meta">
+      <p class="lead doc-head__lead">Статья для собственника, генерального директора и управленческой команды.</p>
+      <dl class="doc-head__meta">
         <div><dt>Время чтения</dt><dd>8 минут</dd></div>
         <div><dt>Автор</dt><dd>Центр развития гуманитарных технологий</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="split doc" data-fog="0.28">
+  <section class="doc" data-fog="0.28">
     <aside class="doc__aside" aria-label="Содержание статьи">
       <details class="toc" open data-toc>
         <summary>Содержание</summary>
@@ -198,7 +198,6 @@
           <a class="link" href="index.html">Все статьи</a>
         </div>
       </div>
-      <div class="closing__orb" data-anchor="beacon" aria-hidden="true"></div>
     </div>
   </section>
 

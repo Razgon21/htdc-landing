@@ -390,23 +390,23 @@ def build_articles():
         page = head("../", f"{a['short']}. Статья HTDC", a["dek"]) + nav("../", f"articles/{a['slug']}.html") + f"""
 <main id="main">
 
-  <section class="split doc-head" data-fog="0.8">
-    <div class="doc-head__text">
+  <!-- Сфера на длинных страницах: крупный размытый свет за шапкой. data-pin держит её здесь,
+       она уезжает вместе с шапкой и не идёт за текстом -->
+  <section class="doc-head" data-fog="0.8">
+    <div class="doc-head__halo" data-anchor="halo" data-pin aria-hidden="true"></div>
+    <div class="doc-head__main">
       <p class="crumb"><a class="link" href="index.html">Все статьи</a></p>
       <p class="doc-head__kicker">{group_name} · {i + 1} из {len(order)}</p>
       <h1 class="doc-head__title{' doc-head__title--long' if len(a['title']) > 70 else ''}" id="doc-title">{typo(esc(a['title']))}</h1>
-    </div>
-    <div class="doc-head__side">
-      <div class="doc-head__orb" data-anchor="pearl" aria-hidden="true"></div>
-      <p class="lead">{esc(a['audience'])}.</p>
-      <dl class="facts facts--row doc-head__meta">
+      <p class="lead doc-head__lead">{esc(a['audience'])}.</p>
+      <dl class="doc-head__meta">
         <div><dt>Время чтения</dt><dd>{a['minutes']}</dd></div>
         <div><dt>Автор</dt><dd>{AUTHOR}</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="split doc" data-fog="0.28">
+  <section class="doc" data-fog="0.28">
     <aside class="doc__aside" aria-label="Содержание статьи">
 {toc(a['sections'])}
     </aside>
@@ -434,7 +434,6 @@ def build_articles():
 {actions}
         </div>
       </div>
-      <div class="closing__orb" data-anchor="beacon" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -535,27 +534,29 @@ def build_legal():
         page = head("", f"{info['title']} · HTDC", info["description"]) + nav("", None) + f"""
 <main id="main">
 
-  <section class="split doc-head doc-head--legal" data-fog="0.7">
-    <div class="doc-head__text">
+  <section class="doc-head doc-head--legal" data-fog="0.7">
+    <div class="doc-head__halo" data-anchor="halo" data-pin aria-hidden="true"></div>
+    <div class="doc-head__main">
       <p class="crumb"><a class="link" href="index.html">На главную</a></p>
       <p class="doc-head__kicker">Правовая информация</p>
       <h1 class="doc-head__title" id="doc-title">{esc(info['title'])}</h1>
-    </div>
-    <div class="doc-head__side">
-      <p class="lead">{esc(info['lead'])}</p>
-      <dl class="facts facts--row doc-head__meta">
+      <p class="lead doc-head__lead">{esc(info['lead'])}</p>
+      <dl class="doc-head__meta">
         <div><dt>Редакция</dt><dd>от {info['updated']}</dd></div>
         <div><dt>Действует</dt><dd>с момента публикации</dd></div>
       </dl>
-      <ul class="doc-head__related" role="list" aria-label="Другие документы">
-{others}
-      </ul>
     </div>
   </section>
 
-  <section class="split doc doc--legal" data-fog="0.22">
+  <section class="doc doc--legal" data-fog="0.22">
     <aside class="doc__aside" aria-label="Разделы документа">
 {toc(sections)}
+      <div class="doc__related">
+        <p class="doc__related-title">Другие документы</p>
+        <ul role="list">
+{others}
+        </ul>
+      </div>
     </aside>
     <article class="prose prose--legal" aria-labelledby="doc-title">
 {parts}
