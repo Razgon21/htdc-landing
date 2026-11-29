@@ -13,9 +13,16 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* ================= Статика ================= */
 console.log("\nСтатика");
-const PAGES = ["index.html", "tools.html", "history.html"];
+const PAGES = ["index.html", "tools.html", "history.html", "articles/index.html"];
+// Правовые документы: тот же язык сайта, но в них есть «не гарантирует», поэтому без проверки обещаний
+const LEGAL = ["terms.html", "policy.html", "consent.html"];
+// Статьи — авторские тексты методолога: в них есть термины метода и длинные тире (см. DRAFTS.md).
+// Для них проверяются только ссылки, файлы и id
+const ARTICLES = fs.readdirSync(path.join(ROOT, "articles")).filter((f) => f.endsWith(".html") && f !== "index.html").map((f) => "articles/" + f);
 const html = read("index.html");
-const pages = Object.fromEntries([...PAGES, "example.html", "policy.html"].map((f) => [f, read(f)]));
+const pages = Object.fromEntries([...PAGES, ...LEGAL, ...ARTICLES, "example.html"].map((f) => [f, read(f)]));
+// Адрес из разметки относительно страницы, на которой он стоит
+const resolve = (file, href) => path.posix.normalize(path.posix.join(path.posix.dirname(file), href));
 const idsOf = (src) => [...src.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
 const textOf = (src) => src.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ");
 
@@ -25,12 +32,12 @@ const textOf = (src) => src.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/
     const ids = idsOf(src);
     dup.push(...ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => file + "#" + id));
     // Якоря на этой странице и на соседних: и файл, и блок должны существовать
-    for (const [, target, hash] of src.matchAll(/href="([a-z]+\.html)?#([^"]+)"/g)) {
-      const where = target ?? file;
+    for (const [, target, hash] of src.matchAll(/href="([a-z./-]*\.html)?#([^"]+)"/g)) {
+      const where = target ? resolve(file, target) : file;
       if (!pages[where] || !idsOf(pages[where]).includes(hash)) dead.push(file + " → " + where + "#" + hash);
     }
     const local = [...src.matchAll(/(?:href|src)="([^"#:?]+\.[a-z0-9]+)(?:[?#][^"]*)?"/gi)].map((m) => m[1]);
-    missing.push(...local.filter((f) => !fs.existsSync(path.join(ROOT, decodeURIComponent(f)))).map((f) => file + " → " + f));
+    missing.push(...local.filter((f) => !fs.existsSync(path.join(ROOT, resolve(file, decodeURIComponent(f))))).map((f) => file + " → " + f));
   }
   ok("id на страницах не повторяются", dup.length === 0, dup.join(", "));
   ok("все якорные ссылки ведут на существующие блоки, в том числе на соседних страницах", dead.length === 0, [...new Set(dead)].join(", "));
@@ -42,13 +49,14 @@ const textOf = (src) => src.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/
   const banned = [/\bV7\b/i, /индекс/i, /\bИРК\b/, /\bИФ\b/, /\bКС\b/, /шлюз/i, /\bЛПР\b/, /энтроп/i, /диссонанс/i];
   const promises = [/рост(а|у)? (выручки|прибыли) на/i, /гарантир/i, /увелич\w+ (выручк|прибыл)/i];
   const hits = [], p = [], dashes = [];
-  for (const file of PAGES) {
+  for (const file of [...PAGES, ...LEGAL]) {
     const text = textOf(pages[file]);
     hits.push(...banned.filter((re) => re.test(text)).map((re) => file + " " + re));
-    p.push(...promises.filter((re) => re.test(text)).map((re) => file + " " + re));
+    if (PAGES.includes(file)) p.push(...promises.filter((re) => re.test(text)).map((re) => file + " " + re));
   }
   const DASH = /.{0,24}—.{0,12}/g;
   for (const [file, src] of Object.entries(pages)) {
+    if (ARTICLES.includes(file)) continue;
     const shown = src.replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
     dashes.push(...(shown.match(DASH) || []).slice(0, 2).map((t) => file + ": «" + t.trim() + "»"));
   }
@@ -61,6 +69,12 @@ const textOf = (src) => src.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/
 
   ok("форма: согласие по 152-ФЗ и ссылка на политику",
     /name="consent"[^>]*required/.test(html) && /href="policy\.html"/.test(html) && !/name="consent"[^>]*checked/.test(html));
+  // С 01.09.2025 согласие оформляется отдельным документом (ч. 1 ст. 9 152-ФЗ): форма ссылается на него
+  ok("форма: согласие на обработку данных ведёт на отдельный документ", /name="consent"[\s\S]{0,200}href="consent\.html"/.test(html));
+  const noLegal = Object.keys(pages).filter((f) => f !== "example.html" && !LEGAL.every((d) => pages[f].includes(d + '"')));
+  ok("на каждой странице в футере есть соглашение, политика и согласие", noLegal.length === 0, noLegal.join(", "));
+  const blanks = ARTICLES.filter((f) => /\[ссылка/.test(pages[f]));
+  ok("статьи: заглушки ссылок заменены", blanks.length === 0, blanks.join(", "));
   ok("адрес отправки формы задан одной константой", (read("main.js").match(/FORM_ENDPOINT/g) || []).length >= 2 && /const FORM_ENDPOINT = /.test(read("main.js")));
 }
 
@@ -242,7 +256,7 @@ async function checkPage(view, file) {
   // Заголовки экранов вступления и внутренних страниц длиннее обычных: это целые фразы
   const lines = await page.evaluate(() => [...document.querySelectorAll("h1, h2")].map((h) => {
     const lh = parseFloat(getComputedStyle(h).lineHeight);
-    return { text: h.textContent.trim().slice(0, 30), lines: Math.round(h.getBoundingClientRect().height / lh), slide: h.matches(".slide__title, .page-head__title, .chron__title, .exhibit__title") };
+    return { text: h.textContent.trim().slice(0, 30), lines: Math.round(h.getBoundingClientRect().height / lh), slide: h.matches(".slide__title, .page-head__title, .chron__title, .exhibit__title, .doc-head__title") };
   }));
   const limit = view === "phone" ? 3 : 2;
   const long = lines.filter((l) => l.lines > limit + (l.slide ? 2 : 0));
@@ -269,7 +283,8 @@ async function checkPage(view, file) {
 }
 
 for (const view of ["desktop", "tablet", "phone"]) await checkPage(view, "index.html");
-for (const file of ["tools.html", "history.html"]) for (const view of ["desktop", "phone"]) await checkPage(view, file);
+for (const file of ["tools.html", "history.html", "articles/index.html", "articles/plasma.html", "articles/science.html", "terms.html"])
+  for (const view of ["desktop", "phone"]) await checkPage(view, file);
 
 /* ---------- Поведение (десктоп) ---------- */
 console.log("\nПоведение");

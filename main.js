@@ -914,6 +914,43 @@ const FORM_ENDPOINT = null;
     });
   }
 
+  /* ---------- Длинное чтение: оглавление, текущий раздел, прогресс ----------
+     На широком экране оглавление всегда открыто и стоит рядом с текстом,
+     на узком свёрнуто в плашку и закрывается после перехода к разделу. */
+  const toc = $("[data-toc]");
+  if (toc) {
+    const narrow = matchMedia("(max-width: 860px)");
+    toc.open = !narrow.matches;
+    narrow.addEventListener("change", (e) => { toc.open = !e.matches; });
+    $("summary", toc).addEventListener("click", (e) => { if (!narrow.matches) e.preventDefault(); });
+    toc.addEventListener("click", (e) => { if (e.target.closest("a") && narrow.matches) toc.open = false; });
+
+    const marks = $$("a", toc).map((a) => ({ a, el: document.getElementById(a.hash.slice(1)) })).filter((m) => m.el);
+    let on = null;
+    const syncToc = () => {
+      const line = innerHeight * 0.3;
+      let cur = null;
+      for (const m of marks) if (m.el.getBoundingClientRect().top <= line) cur = m;
+      if (cur === on) return;
+      on?.a.removeAttribute("aria-current");
+      cur?.a.setAttribute("aria-current", "true");
+      on = cur;
+    };
+    addEventListener("scroll", syncToc, { passive: true });
+    syncToc();
+  }
+  const progress = $(".progress i");
+  const prose = $(".prose");
+  if (progress && prose) {
+    const syncProgress = () => {
+      const r = prose.getBoundingClientRect();
+      progress.style.transform = `scaleX(${clamp((innerHeight * 0.6 - r.top) / Math.max(1, r.height))})`;
+    };
+    addEventListener("scroll", syncProgress, { passive: true });
+    addEventListener("resize", syncProgress, { passive: true });
+    syncProgress();
+  }
+
   /* ---------- Появление частей секций ---------- */
   if (motion) {
     const io = new IntersectionObserver((entries) => {
@@ -927,7 +964,8 @@ const FORM_ENDPOINT = null;
     const stagger = (el) => [...el.children].forEach((c, i) => c.style.setProperty("--i", Math.min(i, 6)));
     // Группа: дети поднимаются по очереди
     $$(".head, .checks, .guide, .lens__grid, .steps, .process__terms, .case, .formats__grid, .past__axis, " +
-      ".exhibit__text, .exhibit__copy, .faq__aside, .faq__list, .contact__intro, .form, .page-head__text, .closing__text"
+      ".exhibit__text, .exhibit__copy, .faq__aside, .faq__list, .contact__intro, .form, .page-head__text, .closing__text, " +
+      ".doc-head__text, .doc-head__side, .reads"
     ).forEach((el) => { el.setAttribute("data-reveal", ""); stagger(el); io.observe(el); });
     // Одиночный заголовок
     $$(".lens__title, .formats > .h2, .showcase__all")

@@ -209,6 +209,12 @@ p { text-wrap: pretty; }
   color: var(--ink); text-decoration: none; font-size: var(--t-small);
   transition: color 0.4s var(--ease);
 }
+.nav__links a { white-space: nowrap; }
+/* Восемь разделов: на ноутбуке до 1240 px шапка чуть плотнее, чтобы подписи не переносились */
+@media (min-width: 1101px) and (max-width: 1240px) {
+  .nav__links { gap: 16px; }
+  .nav__links a { font-size: 0.875rem; }
+}
 .nav__links a:hover, .nav__links a[aria-current] { color: var(--light); }
 /* Текущий раздел отмечен точкой света под ссылкой */
 .nav__links a::after {
@@ -584,6 +590,8 @@ html:not(.js) .reading__empty { display: none; }
 .exhibit__copy { align-self: center; }
 .exhibit__copy p { margin-top: 28px; }
 .exhibit__copy .facts { margin-top: 32px; }
+.exhibit__more { margin-top: 28px; }
+.exhibit__more a { display: inline-block; padding-block: 6px; }
 .exhibit--screen, .exhibit--model { align-items: center; }
 
 .sheets {
@@ -677,6 +685,117 @@ html:not(.js) .reading__empty { display: none; }
 .closing__actions { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
 .closing__orb { justify-self: center; width: min(18vw, 220px); }
 
+/* ---------- Длинное чтение: статьи и правовые документы ----------
+   Та же осевая линия: слева заголовок и оглавление, справа текст.
+   Строка текста не длиннее 70 знаков, оглавление стоит рядом, пока читаешь. */
+.progress { position: fixed; left: 0; right: 0; top: 0; z-index: 20; height: 2px; pointer-events: none; }
+.progress i { display: block; height: 100%; background: var(--light); transform: scaleX(0); transform-origin: left; }
+html:not(.js) .progress { display: none; }
+
+.doc-head { padding: clamp(40px, 6vw, 96px) var(--margin) 0; align-items: end; }
+.doc-head__kicker { margin-bottom: 20px; color: var(--ink-2); font-size: var(--t-small); }
+.doc-head__title { font: 500 var(--t-h2)/1.04 var(--serif); letter-spacing: -0.02em; max-width: 20ch; text-wrap: balance; }
+/* Длинные заголовки статей на ступень меньше, чтобы не занимали полэкрана */
+.doc-head__title--long { font-size: var(--t-term); line-height: 1.08; max-width: 24ch; }
+.doc-head__side { display: grid; gap: 28px; align-content: end; }
+.doc-head__orb { width: min(12vw, 140px); }
+.doc-head__related { display: grid; gap: 4px; font-size: var(--t-small); }
+.doc-head__related a { display: inline-block; padding-block: 6px; }
+
+.doc { padding: clamp(64px, 8vw, 128px) var(--margin) 0; align-items: start; }
+.doc--legal { padding-bottom: var(--section); }
+.doc__aside {
+  position: sticky; top: calc(var(--nav-h) + 24px);
+  max-height: calc(100vh - var(--nav-h) - 48px);
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+}
+.toc summary { list-style: none; margin-bottom: 16px; color: var(--ink-2); font-size: var(--t-small); }
+.toc summary::-webkit-details-marker { display: none; }
+.toc ol { display: grid; max-width: 24rem; border-left: 1px solid rgba(214, 230, 245, 0.16); }
+.toc a {
+  position: relative; display: block;
+  padding: 8px 0 8px 20px;
+  color: var(--ink-2); text-decoration: none;
+  font-size: var(--t-small); line-height: 1.4;
+  transition: color 0.4s var(--ease);
+}
+.toc a:hover { color: var(--ink); }
+.toc a[aria-current] { color: var(--light); }
+/* Текущий раздел отмечен светом на линии оглавления */
+.toc a::before {
+  content: ""; position: absolute; left: -1px; top: 6px; bottom: 6px; width: 2px;
+  background: var(--light);
+  transform: scaleY(0); transition: transform 0.4s var(--ease);
+}
+.toc a[aria-current]::before { transform: none; }
+
+.prose { max-width: 38rem; font-size: var(--t-lead); line-height: 1.66; }
+.prose__part + .prose__part { margin-top: clamp(56px, 6vw, 96px); }
+.prose__part > * + * { margin-top: 1em; }
+.prose h2 {
+  font: 500 var(--t-h3)/1.15 var(--serif); letter-spacing: -0.01em;
+  text-wrap: balance;
+  scroll-margin-top: calc(var(--nav-h) + 32px);
+}
+.prose h2 + * { margin-top: 0.9em; }
+.prose__label {
+  display: block; margin-bottom: 12px;
+  font: 500 var(--t-small)/1.3 var(--sans);
+  font-variant-caps: all-small-caps; letter-spacing: 0.08em;
+  color: var(--ink-2);
+}
+.prose h3 { margin-top: 1.8em; font: 600 var(--t-ui)/1.35 var(--sans); color: var(--light); }
+.prose strong { font-weight: 600; color: #fff; }
+.prose .formula { padding: 22px 26px; background: var(--tile-2); font: 500 var(--t-h3)/1.3 var(--serif); }
+.doc-links { display: grid; gap: 6px; padding: 18px 24px; background: var(--tile); }
+.doc-links a { display: inline-block; padding-block: 6px; }
+.prose__colophon {
+  margin-top: clamp(56px, 6vw, 96px); padding-top: 24px;
+  border-top: 1px solid rgba(214, 230, 245, 0.16);
+  color: var(--ink-2); font-size: var(--t-small);
+}
+
+/* Правовые документы: пункты с номерами, реквизиты */
+.prose--legal { font-size: var(--t-body); line-height: 1.65; }
+.clause { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); column-gap: 12px; }
+.clause__n { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.prose__list { display: grid; gap: 10px; }
+.prose__list li { position: relative; padding-left: 24px; }
+.prose__list li::before {
+  content: ""; position: absolute; left: 2px; top: 0.66em;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--light);
+}
+.clause + .prose__list { margin-left: calc(3.4em + 12px); }
+.requisites { display: grid; gap: 12px; padding: 24px; background: var(--tile); }
+.requisites div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 16px; }
+.requisites dt { color: var(--ink-2); }
+
+/* Списки статей: строка во всю сетку, название слева, описание справа */
+.library { padding: var(--section) var(--margin) 0; }
+.page-head__hint { margin-top: 20px; max-width: 34rem; color: var(--ink-2); }
+.reads { border-top: 1px solid rgba(214, 230, 245, 0.16); }
+.reads li { border-bottom: 1px solid rgba(214, 230, 245, 0.16); }
+.read {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "num dek" "title dek" "title meta";
+  grid-template-rows: auto auto 1fr;
+  column-gap: var(--gutter); row-gap: 10px;
+  padding: clamp(28px, 3.4vw, 48px) 0;
+  text-decoration: none;
+}
+.read__num { grid-area: num; color: var(--ink-2); font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+.read__title {
+  grid-area: title;
+  font: 500 var(--t-term)/1.02 var(--serif); letter-spacing: -0.02em;
+  max-width: 16ch; text-wrap: balance;
+  transition: color 0.4s var(--ease);
+}
+.read__dek { grid-area: dek; max-width: 34rem; }
+.read__meta { grid-area: meta; color: var(--ink-2); font-size: var(--t-small); }
+.read:hover .read__title, .read:focus-visible .read__title { color: var(--light); }
+.read:focus-visible { outline-offset: -2px; }
+
 /* ---------- Вопросы ---------- */
 .faq__aside { position: sticky; top: 120px; align-self: start; }
 .faq__aside p { margin-top: 28px; max-width: 26rem; color: var(--ink-2); }
@@ -745,6 +864,8 @@ html:not(.js) .reading__empty { display: none; }
   cursor: pointer; font-size: var(--t-body);
 }
 .form__consent label { font-size: var(--t-small); color: var(--ink-2); }
+.form__hint, .form__note { color: var(--ink-2); font-size: var(--t-small); max-width: 34rem; }
+.form__note { margin-top: -8px; }
 .form input[type="radio"], .form input[type="checkbox"] { width: 20px; height: 20px; margin: 3px 0 0; }
 .form__submit { justify-self: start; }
 .form__submit[disabled] { opacity: 0.6; cursor: progress; }
@@ -762,6 +883,9 @@ html:not(.js) .reading__empty { display: none; }
 }
 .footer__nav { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 8px 40px; font-size: var(--t-small); }
 .footer__nav a { display: inline-block; padding-block: 6px; }
+.footer__legal { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 0 32px; font-size: var(--t-small); }
+.footer__legal a { display: inline-block; padding-block: 6px; color: var(--ink-2); }
+.footer a[aria-current] { color: var(--light); text-decoration-color: var(--light); }
 .footer__row {
   margin-top: 28px;
   display: flex; flex-wrap: wrap; gap: 16px 48px;
@@ -925,6 +1049,34 @@ html:not(.js) .reading__empty { display: none; }
   .faq__aside { position: static; }
   .contact__orb { display: none; }
   .viewer__id { flex-basis: 100%; }
+
+  /* Длинное чтение: оглавление сворачивается в плашку над текстом */
+  .doc-head { padding-top: 24px; }
+  .doc-head__orb { display: none; }
+  .doc-head__title--long { font-size: 1.625rem; }
+  .doc { padding-top: 48px; row-gap: 40px; }
+  .doc__aside { position: static; max-height: none; overflow: visible; }
+  .toc { background: var(--tile-2); }
+  .toc summary {
+    display: grid; grid-template-columns: 1fr 18px; gap: 24px; align-items: center;
+    margin: 0; padding: 18px var(--pad);
+    cursor: pointer; color: var(--ink); font: 500 var(--t-ui)/1.35 var(--sans);
+  }
+  .toc summary::after {
+    content: ""; width: 18px; height: 18px;
+    background:
+      linear-gradient(var(--ink-2), var(--ink-2)) center / 100% 2px no-repeat,
+      linear-gradient(var(--ink-2), var(--ink-2)) center / 2px 100% no-repeat;
+    transition: transform 0.5s var(--ease), background-size 0.5s var(--ease);
+  }
+  .toc[open] summary::after { transform: rotate(180deg); background-size: 100% 2px, 2px 0%; }
+  .toc ol { max-width: none; padding: 0 var(--pad) 16px; border-left: 0; }
+  .toc a { padding-left: 0; }
+  .toc a::before { display: none; }
+  .clause { display: block; }
+  .clause + .prose__list { margin-left: 0; }
+  .requisites div { grid-template-columns: minmax(0, 1fr); }
+  .read { grid-template-columns: minmax(0, 1fr); grid-template-areas: "num" "title" "dek" "meta"; grid-template-rows: none; }
 }
 
 @media (max-width: 560px) {

@@ -3,28 +3,200 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Политика конфиденциальности · HTDC</title>
-<meta name="robots" content="noindex">
+<title>Политика обработки персональных данных · HTDC</title>
+<meta name="description" content="Политика HTDC в отношении обработки персональных данных, которые поступают через сайт: состав данных, цели, правовые основания, сроки хранения, права субъекта и контакты.">
+<meta name="theme-color" content="#06080D">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306080d'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23d6e6f5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<style>
-  .policy { position: relative; z-index: 1; padding: clamp(48px, 8vw, 120px) var(--margin); max-width: 48rem; }
-  .policy p { margin-top: 24px; }
-  .policy .h2 { max-width: none; }
-</style>
 </head>
 <body>
-<header class="nav">
+<a class="skip" href="#main">К содержанию</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<div class="backdrop" aria-hidden="true">
+  <canvas class="fog"></canvas>
+  <canvas class="sphere"></canvas>
+</div>
+
+<!-- На внутренних страницах шапка ведёт к разделам главной и на соседние страницы -->
+<header class="nav" data-nav>
   <a class="nav__mark" href="index.html" aria-label="HTDC, на главную">HTDC</a>
-  <a class="btn btn--small" href="index.html#contact">Обсудить диагностику</a>
+  <nav class="nav__links" id="nav-links" aria-label="Разделы сайта">
+    <a href="index.html#situations">Ваша ситуация</a>
+    <a href="index.html#approach">Подход</a>
+    <a href="index.html#process">Как проходит</a>
+    <a href="index.html#formats">Форматы</a>
+    <a href="tools.html">Инструменты</a>
+    <a href="articles/index.html">Статьи</a>
+    <a href="history.html">Кто мы</a>
+    <a href="index.html#faq">Вопросы</a>
+  </nav>
+  <a class="btn btn--small nav__cta" href="index.html#contact">Обсудить<span class="nav__more">&nbsp;диагностику</span></a>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="sr-only">Меню</span></button>
 </header>
-<main class="policy">
-  <h1 class="h2">Политика обработки персональных данных</h1>
-  <p class="draft">Заглушка. Текст политики по 152-ФЗ готовит юрист: оператор и его реквизиты, состав данных, цели и правовые основания обработки, сроки хранения, порядок отзыва согласия, контакты для обращений.</p>
-  <p><a class="link" href="index.html">Вернуться на главную</a></p>
+
+<main id="main">
+
+  <section class="split doc-head doc-head--legal" data-fog="0.7">
+    <div class="doc-head__text">
+      <p class="crumb"><a class="link" href="index.html">На главную</a></p>
+      <p class="doc-head__kicker">Правовая информация</p>
+      <h1 class="doc-head__title" id="doc-title">Политика обработки персональных данных</h1>
+    </div>
+    <div class="doc-head__side">
+      <p class="lead">Какие персональные данные мы получаем через сайт, зачем, сколько храним, кому передаём и как вы можете управлять своими данными.</p>
+      <dl class="facts facts--row doc-head__meta">
+        <div><dt>Редакция</dt><dd>от 21 ноября 2026 года</dd></div>
+        <div><dt>Действует</dt><dd>с момента публикации</dd></div>
+      </dl>
+      <ul class="doc-head__related" role="list" aria-label="Другие документы">
+        <li><a class="link" href="terms.html">Пользовательское соглашение</a></li>
+        <li><a class="link" href="consent.html">Согласие на обработку персональных данных</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="split doc doc--legal" data-fog="0.22">
+    <aside class="doc__aside" aria-label="Разделы документа">
+      <details class="toc" open data-toc>
+        <summary>Содержание</summary>
+        <ol role="list">
+          <li><a href="#p1">1. Общие положения</a></li>
+          <li><a href="#p2">2. Какие данные мы обрабатываем и зачем</a></li>
+          <li><a href="#p3">3. Принципы обработки</a></li>
+          <li><a href="#p4">4. Как мы обрабатываем данные</a></li>
+          <li><a href="#p5">5. Как мы защищаем данные</a></li>
+          <li><a href="#p6">6. Ваши права</a></li>
+          <li><a href="#p7">7. Изменение политики</a></li>
+          <li><a href="#p8">8. Контакты Оператора</a></li>
+        </ol>
+      </details>
+    </aside>
+    <article class="prose prose--legal" aria-labelledby="doc-title">
+      <section class="prose__part" aria-labelledby="p1">
+        <h2 id="p1">1. Общие положения</h2>
+        <p class="clause"><span class="clause__n">1.1.</span> <span>Эта политика описывает, как <span class="draft">[полное наименование организации</span>] (далее «Оператор») обрабатывает персональные данные посетителей сайта <span class="draft">адрес сайта</span> (далее «Сайт») и защищает их. Политика составлена во исполнение части 2 статьи 18.1 Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» (далее «Закон о персональных данных») и опубликована на Сайте в открытом доступе.</span></p>
+        <p class="clause"><span class="clause__n">1.2.</span> <span>Политика действует в отношении всех персональных данных, которые Оператор получает через Сайт и по указанной на нём электронной почте.</span></p>
+        <p class="clause"><span class="clause__n">1.3.</span> <span>Обработка персональных данных сотрудников и контрагентов клиентов при оказании услуг (опросы, беседы, материалы совещаний и рабочих коммуникаций) этой политикой не регулируется. Она ведётся только по договору с клиентом, на тех основаниях и в тех пределах, которые в нём установлены, и описывается в отдельных документах.</span></p>
+        <p class="clause"><span class="clause__n">1.4.</span> <span>Термины используются в значении, которое придаёт им статья 3 Закона о персональных данных. Персональные данные: любая информация, относящаяся прямо или косвенно к определённому или определяемому физическому лицу. Обработка: любое действие с персональными данными, в том числе сбор, запись, хранение, использование, передача и уничтожение.</span></p>
+      </section>
+      <section class="prose__part" aria-labelledby="p2">
+        <h2 id="p2">2. Какие данные мы обрабатываем и зачем</h2>
+        <p class="clause"><span class="clause__n">2.1.</span> <span>Заявка через форму на Сайте.</span></p>
+        <ul class="prose__list" role="list">
+          <li>Данные: имя, название компании, номер телефона, выбранный формат работы, текст сообщения, если вы его написали.</li>
+          <li>Цель: рассмотреть заявку, связаться с вами, договориться о первой встрече, ответить на вопрос и подготовить предложение об услугах.</li>
+          <li>Основание: ваше согласие (пункт 1 части 1 статьи 6 Закона о персональных данных), которое вы даёте отдельно, отмечая поле в форме. Текст согласия размещён на странице <a class="link" href="consent.html">«Согласие на обработку персональных данных»</a>. Если по итогам встречи мы заключаем договор, дальнейшая обработка ведётся для его заключения и исполнения (пункт 5 части 1 статьи 6).</li>
+          <li>Срок: до достижения цели, но не дольше <span class="draft">12 месяцев</span> с даты получения заявки, если договор не заключён, или до отзыва согласия, если вы отзовёте его раньше.</li>
+        </ul>
+        <p class="clause"><span class="clause__n">2.2.</span> <span>Письма на электронную почту.</span></p>
+        <ul class="prose__list" role="list">
+          <li>Данные: адрес электронной почты, имя и другие сведения, которые вы указали в письме.</li>
+          <li>Цель: ответить на обращение.</li>
+          <li>Основание: ваше согласие, выраженное в направлении письма, и необходимость ответить на обращение.</li>
+          <li>Срок: до ответа на обращение и завершения переписки, но не дольше <span class="draft">12 месяцев</span> с даты последнего письма.</li>
+        </ul>
+        <p class="clause"><span class="clause__n">2.3.</span> <span>Технические данные.</span></p>
+        <ul class="prose__list" role="list">
+          <li>Данные: IP-адрес, сведения о браузере и устройстве, адрес запрошенной страницы, дата и время запроса.</li>
+          <li>Цель: показать страницы Сайта, обеспечить его работу и защиту от атак.</li>
+          <li>Основание: законный интерес Оператора в работе и безопасности Сайта (пункт 7 части 1 статьи 6), если эти сведения в конкретном случае относятся к персональным данным.</li>
+          <li>Срок: технические журналы сервера хранятся не дольше <span class="draft">30 дней</span>.</li>
+        </ul>
+        <p class="clause"><span class="clause__n">2.4.</span> <span>Сайт не использует файлы cookie, счётчики веб-аналитики и рекламные системы. Браузерное хранилище для сведений о посетителях не используется.</span></p>
+        <p class="clause"><span class="clause__n">2.5.</span> <span><span class="draft">Шрифты Сайта загружаются с серверов Google LLC (США). При загрузке страницы браузер посетителя передаёт этим серверам IP-адрес и сведения о браузере. До запуска Сайта шрифты будут размещены на сервере Оператора, после чего этот пункт удаляется.</span></span></p>
+        <p class="clause"><span class="clause__n">2.6.</span> <span>Оператор не обрабатывает через Сайт специальные категории персональных данных (сведения о здоровье, убеждениях и другие, указанные в статье 10 Закона о персональных данных) и биометрические персональные данные. Не указывайте такие сведения в сообщении.</span></p>
+        <p class="clause"><span class="clause__n">2.7.</span> <span>Оператор не принимает решений, порождающих юридические последствия для посетителей Сайта, на основании исключительно автоматизированной обработки их персональных данных.</span></p>
+      </section>
+      <section class="prose__part" aria-labelledby="p3">
+        <h2 id="p3">3. Принципы обработки</h2>
+        <p class="clause"><span class="clause__n">3.1.</span> <span>Оператор обрабатывает персональные данные законно и справедливо, только для заранее определённых целей и только в объёме, который нужен для этих целей.</span></p>
+        <p class="clause"><span class="clause__n">3.2.</span> <span>Данные не объединяются с другими базами данных для несовместимых целей. Оператор принимает меры, чтобы данные были точными, и уточняет или удаляет неточные данные.</span></p>
+        <p class="clause"><span class="clause__n">3.3.</span> <span>Данные хранятся не дольше, чем этого требуют цели обработки, если более долгий срок не установлен законом или договором. По истечении срока данные уничтожаются или обезличиваются.</span></p>
+      </section>
+      <section class="prose__part" aria-labelledby="p4">
+        <h2 id="p4">4. Как мы обрабатываем данные</h2>
+        <p class="clause"><span class="clause__n">4.1.</span> <span>Оператор совершает с персональными данными следующие действия: сбор, запись, систематизацию, накопление, хранение, уточнение, извлечение, использование, блокирование, удаление и уничтожение. Обработка ведётся с использованием средств автоматизации и без них.</span></p>
+        <p class="clause"><span class="clause__n">4.2.</span> <span>Запись, систематизация, накопление, хранение, уточнение и извлечение персональных данных граждан Российской Федерации ведутся с использованием баз данных, находящихся на территории Российской Федерации (часть 5 статьи 18 Закона о персональных данных).</span></p>
+        <p class="clause"><span class="clause__n">4.3.</span> <span>Оператор не продаёт персональные данные и не передаёт их третьим лицам, кроме случаев, когда:</span></p>
+        <ul class="prose__list" role="list">
+          <li>обработку по поручению Оператора ведёт <span class="draft">хостинг-провайдер: наименование, ИНН, адрес</span>, который обязан соблюдать конфиденциальность и требования Закона о персональных данных (часть 3 статьи 6);</li>
+          <li>передачи требует закон, например запрос суда или уполномоченного государственного органа.</li>
+        </ul>
+        <p class="clause"><span class="clause__n">4.4.</span> <span>Трансграничная передача персональных данных, указанных в пунктах 2.1 и 2.2, не ведётся.</span></p>
+        <p class="clause"><span class="clause__n">4.5.</span> <span>Оператор не направляет рекламу по телефону и электронной почте без отдельного предварительного согласия адресата (статья 18 Федерального закона «О рекламе»).</span></p>
+      </section>
+      <section class="prose__part" aria-labelledby="p5">
+        <h2 id="p5">5. Как мы защищаем данные</h2>
+        <p class="clause"><span class="clause__n">5.1.</span> <span>Оператор принимает правовые, организационные и технические меры для защиты персональных данных от неправомерного доступа, уничтожения, изменения, блокирования, копирования и распространения (статьи 18.1 и 19 Закона о персональных данных), в том числе:</span></p>
+        <ul class="prose__list" role="list">
+          <li>назначает лицо, ответственное за организацию обработки персональных данных;</li>
+          <li>даёт доступ к данным только тем работникам, которым он нужен для работы, и знакомит их с требованиями закона;</li>
+          <li>передаёт данные между браузером и сервером только по защищённому соединению (HTTPS);</li>
+          <li>ограничивает доступ к серверам и резервным копиям, ведёт учёт носителей и действий с данными;</li>
+          <li>регулярно проверяет, соответствуют ли обработка и меры защиты закону и этой политике.</li>
+        </ul>
+        <p class="clause"><span class="clause__n">5.2.</span> <span>Если произойдёт неправомерная передача персональных данных, повлёкшая нарушение прав субъектов, Оператор уведомит Роскомнадзор в сроки, установленные частью 3.1 статьи 21 Закона о персональных данных, и примет меры по устранению последствий.</span></p>
+      </section>
+      <section class="prose__part" aria-labelledby="p6">
+        <h2 id="p6">6. Ваши права</h2>
+        <p class="clause"><span class="clause__n">6.1.</span> <span>Вы вправе:</span></p>
+        <ul class="prose__list" role="list">
+          <li>получить сведения об обработке своих персональных данных (статья 14 Закона о персональных данных);</li>
+          <li>потребовать уточнить, заблокировать или уничтожить данные, если они неполные, устаревшие, неточные, получены незаконно или не нужны для заявленной цели;</li>
+          <li>в любой момент отозвать согласие на обработку персональных данных;</li>
+          <li>обжаловать действия Оператора в Роскомнадзоре или в суде (статья 17 Закона о персональных данных).</li>
+        </ul>
+        <p class="clause"><span class="clause__n">6.2.</span> <span>Запрос или отзыв согласия направляется по электронной почте <span class="draft">адрес для обращений</span> или письмом по адресу <span class="draft">почтовый адрес</span>. В запросе нужно указать, как с вами связаться, и сведения, по которым можно найти ваши данные (например, телефон, указанный в заявке, и примерную дату её отправки). Запрос может быть подписан электронной подписью.</span></p>
+        <p class="clause"><span class="clause__n">6.3.</span> <span>Оператор отвечает на запрос в течение 10 рабочих дней с даты его получения. Этот срок может быть продлён не более чем на 5 рабочих дней, если Оператор направит вам мотивированное уведомление о причинах продления.</span></p>
+        <p class="clause"><span class="clause__n">6.4.</span> <span>После получения отзыва согласия Оператор прекращает обработку и уничтожает персональные данные в течение 30 дней, если у него нет другого законного основания продолжать обработку.</span></p>
+      </section>
+      <section class="prose__part" aria-labelledby="p7">
+        <h2 id="p7">7. Изменение политики</h2>
+        <p class="clause"><span class="clause__n">7.1.</span> <span>Оператор может изменять политику. Новая редакция действует с момента её размещения на Сайте. Дата текущей редакции указана в начале документа.</span></p>
+      </section>
+      <section class="prose__part" aria-labelledby="p8">
+        <h2 id="p8">8. Контакты Оператора</h2>
+        <p class="clause"><span class="clause__n">8.1.</span> <span>Вопросы об обработке персональных данных можно задать лицу, ответственному за организацию обработки персональных данных: <span class="draft">фамилия, имя, должность</span>, <span class="draft">адрес для обращений</span>.</span></p>
+        <dl class="requisites">
+          <div><dt>Наименование</dt><dd><span class="draft">[полное наименование организации]</span></dd></div>
+          <div><dt>ИНН</dt><dd><span class="draft">[ИНН]</span></dd></div>
+          <div><dt>ОГРН</dt><dd><span class="draft">[ОГРН или ОГРНИП]</span></dd></div>
+          <div><dt>Адрес</dt><dd><span class="draft">[адрес места нахождения]</span></dd></div>
+          <div><dt>Электронная почта</dt><dd><span class="draft">hello@htdc.example</span></dd></div>
+        </dl>
+      </section>
+    </article>
+  </section>
+
 </main>
+
+<footer class="footer">
+  <p class="footer__mark" aria-hidden="true">HTDC</p>
+  <nav class="footer__nav" aria-label="Страницы сайта">
+    <a class="link" href="index.html">Главная</a>
+    <a class="link" href="tools.html">Инструменты и примеры</a>
+    <a class="link" href="articles/index.html">Статьи</a>
+    <a class="link" href="history.html">История подхода</a>
+  </nav>
+  <nav class="footer__legal" aria-label="Правовая информация">
+    <a class="link" href="terms.html">Пользовательское соглашение</a>
+    <a class="link" href="policy.html" aria-current="page">Политика обработки персональных данных</a>
+    <a class="link" href="consent.html">Согласие на обработку персональных данных</a>
+  </nav>
+  <div class="footer__row">
+    <p>Human Technology &amp; Development Center. Организационная диагностика.</p>
+    <p>Владелец сайта: <span class="draft">наименование, ИНН, ОГРН</span></p>
+    <p><a class="link" href="mailto:hello@htdc.example"><span class="draft">hello@htdc.example</span></a></p>
+    <p>© 2026</p>
+  </div>
+  <p class="footer__proto">Прототип. Пунктиром подчёркнуты черновые данные для согласования.</p>
+</footer>
+
+<script src="main.js" defer></script>
 </body>
 </html>
